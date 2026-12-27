@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Maa!</title>
+    <meta name="description" content="A little birthday garden filled with love for Maa." />
+
+    <!-- Theme & Layout -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Single-file client configuration -->
+    <script src="./config.js" defer></script>
+
+    <!-- Core dynamic renderer & interactions -->
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <!-- Ambient drifting pastel hearts, petals, and sparkles across the page -->
+    <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
+    <div class="birthday-birds" aria-hidden="true">
+      <span class="birthday-bird birthday-bird--one"><span class="bird-shape">🐦</span><span class="bird-banner">Happy Birthday, Maa!</span></span>
+      <span class="birthday-bird birthday-bird--two"><span class="bird-shape">🐦</span><span class="bird-heart">♥</span></span>
+    </div>
+
+    <!-- Floating Glass Top Navigation Pill -->
+    <header class="top-nav-wrap">
+      <nav id="top-nav" class="top-nav" aria-label="Primary">
+        <a href="#hero" class="nav-brand">
+          <span class="nav-cake-icon" aria-hidden="true">🧁</span>
+          <span id="nav-brand-text"></span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#hero" class="nav-link is-active" data-nav="hero">Home</a>
+          <a href="#memories" class="nav-link" data-nav="memories">Memories</a>
+          <a href="#reasons" class="nav-link" data-nav="reasons">Wish Jar</a>
+          <button id="nav-gift-btn" class="nav-link nav-link-btn" type="button">A surprise</button>
+          <a href="#wish" class="nav-link" data-nav="wish">Birthday Cake</a>
+          <a href="#voices" class="nav-link" data-nav="voices">Birthday Wish</a>
+        </div>
+
+        <button id="music-toggle" class="nav-music-pill hidden" type="button" aria-label="Toggle music" aria-pressed="false">
+          <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="nav-music-text" class="nav-music-text">♪ Now Playing</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Experience (All sections hydrated dynamically from SITE_CONFIG) -->
+    <main id="main-content" class="site-main is-visible">
+      <section id="hero" class="hero-section" aria-label="Birthday Celebration"></section>
+
+      <div class="editorial-divider" aria-hidden="true"><span class="editorial-divider-bloom">❀</span></div>
+
+      <section id="memories" class="section memories-section hidden" aria-labelledby="memories-title"></section>
+
+      <section id="voices" class="section voices-section hidden" aria-labelledby="voices-title"></section>
+
+      <section id="reasons" class="section reasons-section hidden" aria-labelledby="reasons-title"></section>
+
+      <section id="party" class="section party-section hidden" aria-labelledby="party-title"></section>
+
+      <section id="wish" class="section wish-section hidden" aria-labelledby="wish-title"></section>
+    </main>
+
+    <footer id="footer" class="site-footer hidden"></footer>
+
+    <!-- Interactive Gift Box / Envelope Surprise Overlay Modal -->
+    <div id="entry-overlay" class="entry-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="entry-prompt" aria-hidden="true">
+      <button id="entry-close-btn" class="entry-close-btn" type="button" aria-label="Close gift overlay">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="entry-particles" class="entry-particles" aria-hidden="true"></div>
+      <div class="entry-content">
+        <p id="entry-eyebrow" class="entry-eyebrow"></p>
+
+        <div class="envelope-stage">
+          <button
+            id="envelope-btn"
+            class="envelope"
+            type="button"
+            aria-label="Tap to open birthday surprise"
+          >
+            <span class="envelope-shadow" aria-hidden="true"></span>
+            <span class="entry-photo-frame">
+              <img id="entry-photo" class="entry-photo" src="" alt="" />
+              <span class="entry-photo-sparkle" aria-hidden="true">✦</span>
+              <span class="entry-photo-quote" id="entry-photo-quote"></span>
+            </span>
+          </button>
+        </div>
+
+        <h2 id="entry-prompt" class="entry-prompt"></h2>
+        <p id="entry-subtext" class="entry-subtext"></p>
+        <span class="entry-cta-hint" aria-hidden="true">
+          <span class="entry-cta-dot"></span>
+          Tap your photo to open
+        </span>
+      </div>
+    </div>
+
+    <!-- Lightbox Modal for Polaroid Stories -->
+    <div id="memory-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-dialog">
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close memory">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="modal-image-wrap" class="modal-image-wrap"></div>
+        <div class="modal-body">
+          <div class="modal-meta-row">
+            <span id="modal-tag" class="modal-tag"></span>
+            <span id="modal-date" class="modal-date"></span>
+          </div>
+          <h3 id="modal-title" class="modal-title"></h3>
+          <p id="modal-location" class="modal-location"></p>
+          <p id="modal-story" class="modal-story"></p>
+          <div class="modal-footer">
+            <button id="modal-heart" class="heart-btn" type="button">
+              <span id="modal-heart-icon" aria-hidden="true">♡</span>
+              <span id="modal-heart-label">Save Memory</span>
+            </button>
+            <div class="modal-nav-group">
+              <button id="modal-prev" class="icon-circle-btn" type="button" aria-label="Previous memory">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button id="modal-next" class="icon-circle-btn" type="button" aria-label="Next memory">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Built-in fallback petal confetti canvas -->
+    <canvas id="confetti-fallback-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle feedback toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
